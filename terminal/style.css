@@ -335,7 +335,7 @@ input {
   }
 
   .container {
-    padding: 0.05rem 0.5rem; /* Extremely minimal top padding for very small screens */
+    padding: 0.05rem 0.5rem 1rem 0.5rem; /* Minimal top padding, adequate bottom padding for very small screens */
   }
 
   /* Remove all top margin from first prompt */
@@ -371,7 +371,7 @@ input {
 
   /* Reduce gap between header and first prompt on mobile */
   .container {
-    padding: 0.05rem 0.75rem; /* Extremely minimal top/bottom padding, maintain side padding */
+    padding: 0.05rem 0.75rem 1.5rem 0.75rem; /* Minimal top padding, adequate bottom padding, maintain side padding */
   }
 
   /* Remove top margin from first prompt to eliminate gap */

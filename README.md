@@ -59,6 +59,35 @@ terminal/
 
 ## 📋 Release Notes
 
+### Version 2.2.0 - June 14th, 2025 🌍
+
+**Enhanced Internationalization - Greeting Keywords Update**
+
+This release enhances the internationalization features by adding geographical context to greeting keywords.
+
+#### 🌍 **Internationalization Improvements**
+
+- **Enhanced Greeting Keywords**: Added country names to all greeting keywords for better geographical context
+- **Cultural Context**: Each greeting now displays both language and representative country (e.g., "Hello (English, USA)")
+- **Global Representation**: Covers 20 different languages from various continents and cultures
+- **Educational Value**: Users can now learn both the language and geographical origin of each greeting
+
+#### 🎯 **Key Features**
+
+- **Comprehensive Coverage**: Greetings from Europe, Asia, Africa, and the Americas
+- **Cultural Awareness**: Better representation of global diversity in the terminal interface
+- **User Experience**: More informative and educational greeting display
+- **Maintained Compatibility**: All existing functionality preserved
+
+#### 📊 **Impact**
+
+- **Educational Enhancement**: Users gain geographical context alongside linguistic diversity
+- **Cultural Representation**: Better showcase of global languages and their origins
+- **User Engagement**: More informative and interesting greeting interactions
+- **International Appeal**: Enhanced appeal for users from different cultural backgrounds
+
+---
+
 ### Version 2.1.0 - June 14th, 2025 📱
 
 **Mobile Responsiveness - Phase 2 Enhancement Complete**
