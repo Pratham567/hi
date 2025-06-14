@@ -1,0 +1,130 @@
+# Pratham's Interactive Terminal
+
+A personal interactive terminal website showcasing Pratham's professional profile, built with vanilla JavaScript and featuring a terminal-like interface.
+
+## 🚀 Features
+
+- **Interactive Terminal Interface** - Command-based navigation with typing animations
+- **Personal Information** - Bio, contact details, resume, and random facts
+- **External Links** - Direct links to LinkedIn, GitHub, and resume
+- **Responsive Design** - Works across different screen sizes
+- **Modular Architecture** - Clean, maintainable ES6 module system
+
+## 🎯 Available Commands
+
+- `help` - Show available commands
+- `bio` / `about` / `info` - Display biographical information
+- `contact` / `email` - Show contact information
+- `resume` / `cv` - Open resume in new tab
+- `linkedin` - Open LinkedIn profile
+- `github` - Open GitHub profile
+- `random` - Display random facts about Pratham
+- `date` / `time` - Show current date and time
+
+## 🏗️ Architecture
+
+The application follows a modular ES6 architecture with clear separation of concerns:
+
+```
+terminal/
+├── app.js                 # Main entry point
+├── constants/             # Configuration and data
+│   ├── appConfig.js      # App settings and URLs
+│   ├── commands.js       # Command definitions
+│   └── messages.js       # Text content and responses
+├── core/                  # Core functionality
+│   ├── Terminal.js       # Main terminal orchestration
+│   ├── UIManager.js      # DOM manipulation
+│   └── TypeWriter.js     # Typing animations
+└── handlers/              # Command processing
+    ├── BaseCommandHandler.js
+    ├── CommandRouter.js
+    ├── HelpCommandHandler.js
+    ├── InfoCommandHandler.js
+    ├── ExternalCommandHandler.js
+    └── UtilityCommandHandler.js
+```
+
+## 🚀 Getting Started
+
+1. Clone the repository
+2. Serve the files using a local HTTP server (required for ES6 modules):
+   ```bash
+   python3 -m http.server 8000
+   # or
+   npx serve .
+   ```
+3. Open `http://localhost:8000` in your browser
+4. Type `help` to see available commands
+
+## 📋 Release Notes
+
+### Version 2.0.0 - June 14th, 2025 🎉
+
+**Major Architecture Refactor - Phase 1 Enhancement Complete**
+
+This release represents a complete rewrite of the application architecture, transforming it from a monolithic structure to a modern, modular ES6 system.
+
+#### 🏗️ **Code Structure & Modularity Improvements**
+
+- **Massive Code Reduction**: Main app.js reduced from 615 lines to 21 lines (96% reduction)
+- **Modular Architecture**: Organized into 12 focused modules with clear responsibilities
+- **ES6 Module System**: Full implementation of ES6 imports/exports
+- **Separation of Concerns**: Clean separation between constants, core functionality, and command handling
+
+#### 📁 **New File Organization**
+
+- **Constants Modules**: Organized configuration, commands, and messages into separate files
+- **Core Modules**: Terminal orchestration, UI management, and typing animations
+- **Handler Classes**: Object-oriented command processing with inheritance
+- **Clean Entry Point**: Simplified main application file
+
+#### 🔧 **Technical Improvements**
+
+- **Object-Oriented Design**: Command handlers use inheritance and polymorphism
+- **Maintainable Code**: Easy to extend with new commands and features
+- **Type-Safe Ready**: Structure prepared for future TypeScript migration
+- **Performance Optimized**: Better memory management and code organization
+
+#### 🧪 **Quality Assurance**
+
+- **Backward Compatibility**: All existing functionality preserved
+- **Thorough Testing**: Verified module loading and command functionality
+- **No Breaking Changes**: Seamless upgrade from previous version
+- **Documentation**: Comprehensive code documentation and migration notes
+
+#### 🎯 **Developer Experience**
+
+- **Easy Extension**: Adding new commands is now straightforward
+- **Clear Structure**: Self-documenting code organization
+- **Reusable Components**: Modular design enables code reuse
+- **Future-Ready**: Architecture supports upcoming mobile and accessibility enhancements
+
+#### 📈 **Next Steps**
+
+This release completes **Phase 1** of the enhancement roadmap. Upcoming phases include:
+- **Phase 2**: Mobile Responsiveness
+- **Phase 3**: Enhanced Functionality (command history, tab completion)
+- **Phase 4**: Performance & Accessibility improvements
+
+---
+
+### Previous Versions
+
+#### Version 1.1.19 - February 20th, 2023
+- Initial terminal implementation
+- Basic command system
+- Typing animations
+- External link integration
+
+## 🤝 Contributing
+
+This is a personal project, but suggestions and feedback are welcome! Feel free to open issues or reach out via the contact information available through the terminal.
+
+## 📧 Contact
+
+Use the terminal's `contact` command or reach out directly at go4pratham0897@gmail.com
+
+## 📄 License
+
+This project is for personal use and demonstration purposes.

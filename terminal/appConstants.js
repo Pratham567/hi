@@ -1,11 +1,13 @@
 
+/**
+ * Legacy constants file - DEPRECATED
+ *
+ * This file has been replaced by the new modular structure:
+ * - constants/appConfig.js
+ * - constants/commands.js
+ * - constants/messages.js
+ *
+ * This file is kept for reference but should not be used.
+ */
 
-
-
-// // CONSTANTS
-// const appVersionString = "1.1.10";
-// const lastUpdated = "February 20th, 2023";
-// const RESUME_URL = "https://bit.ly/ResumePratham22";
-// const LINKEDIN_URL = "https://linkedin.com/in/pratham567";
-
-// export { appVersionString, lastUpdated, RESUME_URL, LINKEDIN_URL};
+// This file is deprecated - use the new constants modules instead
