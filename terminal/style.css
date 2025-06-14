@@ -153,9 +153,9 @@ input {
 .content header .buttons > * {
   display: inline-block;
   border-radius: 50%;
-  width: 14px; /* Slightly larger for better touch targets */
-  height: 14px;
-  margin-right: 0.4rem; /* Reduced margin for mobile */
+  width: 12px; /* Back to original size */
+  height: 12px;
+  margin-right: 0.6rem; /* Back to original margin */
   padding: 0.25rem;
   box-sizing: border-box;
   background: lightblue;
@@ -322,7 +322,7 @@ input {
   }
 
   .content {
-    width: 85%;
+    width: 90%; /* Restored original desktop width */
   }
 
   .content header {
@@ -351,14 +351,7 @@ input {
     animation-duration: 800ms; /* Slightly faster for mobile */
   }
 
-  /* Improve button touch targets */
-  .content header .buttons > * {
-    min-width: 44px; /* iOS recommended minimum touch target */
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  /* Keep buttons at normal size - they're fine for touch as-is */
 
   /* Better mobile keyboard handling */
   #codeInputField {
