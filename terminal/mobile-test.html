@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0">
+    <title>Mobile Responsiveness Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .responsive-test {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        @media (max-width: 767px) {
+            .mobile-only { display: block; }
+            .desktop-only { display: none; }
+        }
+        @media (min-width: 768px) {
+            .mobile-only { display: none; }
+            .desktop-only { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Mobile Responsiveness Test Page</h1>
+    
+    <div class="test-section">
+        <h2>Viewport Detection</h2>
+        <div class="mobile-only">
+            <p style="color: green;">✅ Mobile view detected (width < 768px)</p>
+        </div>
+        <div class="desktop-only">
+            <p style="color: blue;">🖥️ Desktop view detected (width ≥ 768px)</p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Touch Test</h2>
+        <button onclick="alert('Touch/Click detected!')" style="padding: 15px 30px; font-size: 16px;">
+            Test Touch/Click
+        </button>
+    </div>
+    
+    <div class="test-section responsive-test">
+        <h2>Responsive Design Test</h2>
+        <p>This section should adapt to your screen size</p>
+        <p>Screen width: <span id="screenWidth"></span>px</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>Input Test</h2>
+        <input type="text" placeholder="Test mobile keyboard" style="width: 100%; padding: 10px; font-size: 16px;">
+    </div>
+    
+    <div class="test-section">
+        <a href="../index.html" style="display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+            Back to Terminal
+        </a>
+    </div>
+    
+    <script>
+        function updateScreenWidth() {
+            document.getElementById('screenWidth').textContent = window.innerWidth;
+        }
+        
+        updateScreenWidth();
+        window.addEventListener('resize', updateScreenWidth);
+        
+        // Test touch events
+        document.addEventListener('touchstart', function() {
+            console.log('Touch detected');
+        });
+    </script>
+</body>
+</html>

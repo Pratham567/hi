@@ -3,8 +3,8 @@
  */
 
 export const APP_CONFIG = {
-    VERSION: "2.0.0",
-    LAST_UPDATED: "June 14th, 2025 16:55",
+    VERSION: "2.1.0",
+    LAST_UPDATED: "June 14th, 2025 18:30",
     URLS: {
         RESUME: "https://bit.ly/ResumePratham",
         LINKEDIN: "https://linkedin.com/in/pratham567",
