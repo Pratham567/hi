@@ -98,25 +98,22 @@ input {
 }
 
 .content {
-  min-height: 20rem; /* Reduced for mobile */
+  min-height: 22rem;
   border-radius: 0.3rem;
   background: linear-gradient(10deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6));
   max-width: 100%;
-  width: 95%; /* Increased width for mobile */
-  height: auto; /* Allow flexible height */
-  min-height: calc(100vh - 1rem); /* Full viewport minus padding */
+  width: 90%;
+  height: 90%;
   box-sizing: border-box;
   color: #eee;
   margin: 0 auto;
-  box-shadow: 0 0 3rem rgba(0, 0, 0, 0.4); /* Reduced shadow for mobile */
+  box-shadow: 0 0 5rem rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-bottom-color: rgba(0, 0, 0, 0.4);
   border-top: none;
   font-size: 0.9em;
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 .content header {
@@ -125,12 +122,11 @@ input {
   position: relative;
   opacity: 0.8;
   box-sizing: border-box;
-  padding: 0 1rem 0 0.8rem; /* Reduced right padding for mobile */
-  flex-shrink: 0; /* Prevent header from shrinking */
+  padding: 0 4rem 0 0.8rem;
 }
 
 .content header h1 {
-  font-size: 0.75rem; /* Smaller font for mobile */
+  font-size: 0.9rem;
   margin: 0 auto;
   text-align: center;
   max-width: 100%;
@@ -138,8 +134,8 @@ input {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding-left: 0.2rem; /* Reduced padding for mobile */
-  padding-right: 0.2rem;
+  padding-left: 0.3rem;
+  padding-right: 0.3rem;
   padding-top: 0.4rem;
 }
 
@@ -177,10 +173,8 @@ input {
 
 .container {
   font-family: 'Fira Mono', monospace;
-  font-size: 0.75rem; /* Smaller for mobile */
-  padding: 0.75rem; /* Reduced padding for mobile */
-  flex: 1; /* Allow container to grow */
-  overflow-y: auto; /* Enable scrolling if content overflows */
+  font-size: 0.8rem;
+  padding: 1rem;
 }
 
 .container .prompt .green {
@@ -218,12 +212,9 @@ input {
 
 #codeInputField {
   display: inline-block;
-  width: 70%; /* Increased width for mobile */
+  width: 60%;
   padding-right: 10px;
   box-sizing: border-box;
-  font-size: 0.9rem; /* Larger font for better mobile readability */
-  min-height: 1.5rem; /* Minimum touch target height */
-  touch-action: manipulation; /* Optimize for touch */
 }
 
 @keyframes blinker {
@@ -332,18 +323,19 @@ input {
 
 /* Mobile-specific improvements */
 @media only screen and (max-width: 767px) {
+  /* Mobile layout adjustments */
+  .content {
+    width: 95%; /* Wider on mobile for better space usage */
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+  }
+
   /* Improve text selection on mobile */
   .container .prompt {
     -webkit-user-select: text;
     -moz-user-select: text;
     -ms-user-select: text;
     user-select: text;
-  }
-
-  /* Ensure proper touch scrolling */
-  .content {
-    -webkit-overflow-scrolling: touch;
-    overflow-scrolling: touch;
   }
 
   /* Optimize animations for mobile performance */
