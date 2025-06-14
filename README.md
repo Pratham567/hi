@@ -59,6 +59,35 @@ terminal/
 
 ## 📋 Release Notes
 
+### Version 2.3.0 - June 14th, 2025 📱
+
+**Mobile Text Wrapping & Background Fixes**
+
+This release improves the mobile experience with enhanced text wrapping and dynamic background coverage.
+
+#### 📱 **Mobile Experience Improvements**
+
+- **Enhanced Text Wrapping**: Improved text wrapping behavior for better readability on mobile devices
+- **Dynamic Background Coverage**: Fixed background gradient to properly cover extended content when text wraps
+- **Responsive Container Height**: Terminal container now adapts dynamically to content height
+- **Mobile Header Optimization**: Cleaned up header formatting to prevent text overlap on small screens
+
+#### 🎯 **Key Technical Fixes**
+
+- **Adaptive Container**: Changed from fixed height (90%) to dynamic height (auto) with max-height constraints
+- **Background Extension**: Background gradient now covers full content area regardless of text wrapping
+- **Mobile Viewport**: Optimized max-height settings for mobile (95vh) and desktop (90vh) viewports
+- **Header Stability**: Maintained clean single-line header format while improving content wrapping
+
+#### 📊 **Impact**
+
+- **Better Mobile Readability**: Text wrapping no longer causes visual issues or cut-off backgrounds
+- **Improved Visual Consistency**: Background coverage remains uniform across all content lengths
+- **Enhanced User Experience**: Cleaner presentation on mobile devices with proper text flow
+- **Responsive Design**: Better adaptation to different screen sizes and content volumes
+
+---
+
 ### Version 2.2.0 - June 14th, 2025 🌍
 
 **Enhanced Internationalization - Greeting Keywords Update**
