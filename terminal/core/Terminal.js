@@ -25,12 +25,74 @@ export class Terminal {
 
     setupEventListeners() {
         const inputBlock = document.getElementById(UI_ELEMENTS.CODE_INPUT_FIELD);
+
+        // Keyboard event listener
         inputBlock.addEventListener("keyup", (event) => {
             event.preventDefault();
             if (event.keyCode === 13) { // Enter key
                 this.executeCommand(inputBlock.value);
             }
         });
+
+        // Touch event listeners for mobile support
+        this.setupTouchEventListeners(inputBlock);
+
+        // Global touch event to handle terminal interaction
+        this.setupGlobalTouchEvents();
+    }
+
+    setupTouchEventListeners(inputBlock) {
+        // Handle touch on input field for better mobile UX
+        inputBlock.addEventListener("touchstart", (event) => {
+            // Ensure input field gets focus on touch
+            setTimeout(() => {
+                inputBlock.focus();
+            }, 100);
+        });
+
+        // Handle virtual keyboard submit on mobile
+        inputBlock.addEventListener("input", (event) => {
+            // Check if user pressed enter on virtual keyboard
+            if (event.inputType === 'insertLineBreak' ||
+                (event.data && event.data.includes('\n'))) {
+                event.preventDefault();
+                this.executeCommand(inputBlock.value.replace('\n', ''));
+            }
+        });
+
+        // Handle form submission for mobile keyboards
+        const form = inputBlock.closest('form');
+        if (!form) {
+            // Create a virtual form wrapper for better mobile keyboard handling
+            const virtualForm = document.createElement('form');
+            virtualForm.style.display = 'contents';
+            inputBlock.parentNode.insertBefore(virtualForm, inputBlock);
+            virtualForm.appendChild(inputBlock);
+
+            virtualForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                this.executeCommand(inputBlock.value);
+            });
+        }
+    }
+
+    setupGlobalTouchEvents() {
+        // Handle touch events on the terminal area for better mobile interaction
+        const content = document.querySelector('.content');
+        if (content) {
+            content.addEventListener('touchstart', (event) => {
+                // Prevent default touch behavior that might interfere with scrolling
+                if (event.target.tagName !== 'INPUT') {
+                    // Focus input field when touching terminal area
+                    const inputField = document.getElementById(UI_ELEMENTS.CODE_INPUT_FIELD);
+                    if (inputField && inputField.style.display !== 'none') {
+                        setTimeout(() => {
+                            inputField.focus();
+                        }, 100);
+                    }
+                }
+            });
+        }
     }
 
     startIntroSequence() {

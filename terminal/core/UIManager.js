@@ -42,10 +42,28 @@ export class UIManager {
 
     /**
      * Highlights the input field and moves focus to it
+     * Enhanced for mobile compatibility
      */
     highlightCodeInputField() {
-        this.inputBlock.focus();
-        this.inputBlock.select();
+        // Use setTimeout to ensure proper focus on mobile devices
+        setTimeout(() => {
+            this.inputBlock.focus();
+
+            // On mobile, selecting text might not work as expected
+            // So we'll try both select and setSelectionRange
+            try {
+                this.inputBlock.select();
+            } catch (e) {
+                // Fallback for mobile devices
+                this.inputBlock.setSelectionRange(0, this.inputBlock.value.length);
+            }
+
+            // Scroll input into view on mobile
+            this.inputBlock.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }, 100);
     }
 
     /**
