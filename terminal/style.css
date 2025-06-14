@@ -171,6 +171,17 @@ input {
   background-color: hsl(86, 58%, 44%);
 }
 
+.content header .version {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.8rem;
+  font-size: 0.7rem;
+  color: #bbb;
+  font-family: 'Fira Mono', monospace;
+  opacity: 0.7;
+  font-weight: normal;
+}
+
 .container {
   font-family: 'Fira Mono', monospace;
   font-size: 0.8rem;
@@ -326,6 +337,11 @@ input {
   .content header {
     padding: 0 4rem 0 0.8rem;
   }
+
+  /* Reduce gap between header and first prompt on desktop */
+  .container {
+    padding: 0.2rem 1rem 1rem 1rem; /* Further reduced top padding to 0.2rem for tighter spacing */
+  }
 }
 
 /* Mobile-specific improvements */
@@ -396,6 +412,13 @@ input {
     white-space: nowrap; /* Keep header on single line */
     overflow: hidden; /* Hide overflow */
     text-overflow: ellipsis; /* Show ellipsis for long text */
+  }
+
+  /* Smaller version text on mobile */
+  .content header .version {
+    font-size: 0.6rem; /* Smaller version text for mobile */
+    top: 0.3rem; /* Adjust position for smaller mobile header */
+    right: 0.5rem; /* Closer to edge on mobile */
   }
 
   /* Reduce gap between header and first prompt on mobile */

@@ -33,10 +33,17 @@ export class UIManager {
      * @param {string} version - Version string to display
      */
     setAppVersion(version) {
+        // Set version in the header top-right
+        const headerVersionElement = document.getElementById(UI_ELEMENTS.HEADER_VERSION);
+        if (headerVersionElement) {
+            headerVersionElement.textContent = `v${version}`;
+        }
+
+        // Set clean cat command without version in terminal content
         const terminalHeadVersionChild = this.getLastTextChildNode(
             document.getElementById(UI_ELEMENTS.TERMINAL_HEAD)
         );
-        const terminalHeaderString = ` cat ./about.txt(v${version})`;
+        const terminalHeaderString = ` cat ./about.txt`;
         terminalHeadVersionChild.textContent = terminalHeaderString;
     }
 
