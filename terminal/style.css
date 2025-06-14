@@ -15,7 +15,7 @@ html {
 
 html,
 body {
-  font-size: 14px; /* Mobile-first: smaller base font size */
+  font-size: 13px; /* Mobile-first: even smaller base font size */
   font-family: Lato, sans-serif;
   min-height: 100% !important;
   width: 100%;
@@ -175,6 +175,8 @@ input {
   font-family: 'Fira Mono', monospace;
   font-size: 0.8rem;
   padding: 1rem;
+  /* Enable gentle text wrapping for all screen sizes */
+  overflow-wrap: break-word;
 }
 
 .container .prompt .green {
@@ -191,6 +193,11 @@ input {
 
 .container > *:last-child {
   margin-bottom: 0;
+}
+
+/* Enable gentle text wrapping for prompt elements */
+.container .prompt {
+  overflow-wrap: break-word;
 }
 
 .cursor {
@@ -243,7 +250,7 @@ input {
 /* Mobile landscape and small tablets */
 @media only screen and (min-width: 480px) {
   html {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   body {
@@ -255,7 +262,7 @@ input {
   }
 
   .container {
-    font-size: 0.8rem;
+    font-size: 0.75rem; /* Smaller font for mobile landscape */
     padding: 0.2rem 0.9rem; /* Further reduced top/bottom padding for mobile landscape */
   }
 
@@ -336,6 +343,8 @@ input {
 
   .container {
     padding: 0.05rem 0.5rem 1rem 0.5rem; /* Minimal top padding, adequate bottom padding for very small screens */
+    /* Enable text wrapping for very small screens */
+    overflow-wrap: break-word;
   }
 
   /* Remove all top margin from first prompt */
@@ -347,10 +356,22 @@ input {
   .container p {
     margin-top: 0.1rem;
     margin-bottom: 0.3rem;
+    /* Enable text wrapping for very small screens */
+    overflow-wrap: break-word;
+  }
+
+  /* Even tighter button spacing for very small screens */
+  .content header .buttons > * {
+    margin-right: 0.1rem; /* Very compact spacing for very small screens */
   }
 }
 
 @media only screen and (max-width: 767px) {
+  /* Reduce font size for mobile */
+  html {
+    font-size: 13px; /* Smaller base font for mobile */
+  }
+
   /* Fix mobile background coverage and layout */
   body {
     min-height: 100vh;
@@ -369,9 +390,20 @@ input {
     overflow-scrolling: touch;
   }
 
+  /* Smaller header text on mobile */
+  .content header h1 {
+    font-size: 0.8rem; /* Reduced from 0.9rem for mobile */
+    white-space: nowrap; /* Keep header on single line */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Show ellipsis for long text */
+  }
+
   /* Reduce gap between header and first prompt on mobile */
   .container {
+    font-size: 0.7rem; /* Smaller terminal text on mobile */
     padding: 0.05rem 0.75rem 1.5rem 0.75rem; /* Minimal top padding, adequate bottom padding, maintain side padding */
+    /* Enable text wrapping for mobile */
+    overflow-wrap: break-word;
   }
 
   /* Remove top margin from first prompt to eliminate gap */
@@ -383,6 +415,8 @@ input {
   .container p {
     margin-top: 0.2rem;
     margin-bottom: 0.5rem;
+    /* Enable text wrapping for prompt paragraphs */
+    overflow-wrap: break-word;
   }
 
   /* Improve text selection on mobile */
@@ -399,6 +433,10 @@ input {
   }
 
   /* Keep buttons at normal size - they're fine for touch as-is */
+  /* Bring the three terminal buttons closer together on mobile */
+  .content header .buttons > * {
+    margin-right: 0.15rem; /* Much tighter spacing on mobile */
+  }
 
   /* Better mobile keyboard handling */
   #codeInputField {
