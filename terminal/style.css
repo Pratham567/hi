@@ -256,7 +256,7 @@ input {
 
   .container {
     font-size: 0.8rem;
-    padding: 0.5rem 0.9rem; /* Keep reduced top/bottom padding for mobile landscape */
+    padding: 0.2rem 0.9rem; /* Further reduced top/bottom padding for mobile landscape */
   }
 
   #codeInputField {
@@ -325,7 +325,7 @@ input {
 @media only screen and (max-width: 479px) {
   /* Very small mobile screens - most aggressive space saving */
   .container {
-    padding: 0.3rem 0.5rem; /* Minimal padding for very small screens */
+    padding: 0.05rem 0.5rem; /* Extremely minimal top padding for very small screens */
   }
 }
 
@@ -339,7 +339,7 @@ input {
 
   /* Reduce gap between header and first prompt on mobile */
   .container {
-    padding: 0.25rem 0.75rem; /* Minimal top/bottom padding, maintain side padding */
+    padding: 0.05rem 0.75rem; /* Extremely minimal top/bottom padding, maintain side padding */
   }
 
   /* Improve text selection on mobile */
