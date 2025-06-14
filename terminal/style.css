@@ -324,6 +324,16 @@ input {
 /* Mobile-specific improvements */
 @media only screen and (max-width: 479px) {
   /* Very small mobile screens - most aggressive space saving */
+  body {
+    align-items: flex-start;
+    padding-top: 0.5rem;
+  }
+
+  .content {
+    min-height: auto;
+    height: auto;
+  }
+
   .container {
     padding: 0.05rem 0.5rem; /* Extremely minimal top padding for very small screens */
   }
@@ -341,9 +351,20 @@ input {
 }
 
 @media only screen and (max-width: 767px) {
+  /* Fix mobile background coverage and layout */
+  body {
+    min-height: 100vh;
+    background-attachment: fixed; /* Ensure background covers full viewport */
+    display: flex;
+    align-items: flex-start; /* Align to top instead of center on mobile */
+    padding-top: 1rem; /* Add some top padding */
+  }
+
   /* Mobile layout adjustments */
   .content {
     width: 95%; /* Wider on mobile for better space usage */
+    min-height: auto; /* Allow content to determine height */
+    height: auto; /* Remove fixed height constraint */
     -webkit-overflow-scrolling: touch;
     overflow-scrolling: touch;
   }
