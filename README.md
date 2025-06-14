@@ -59,6 +59,43 @@ terminal/
 
 ## 📋 Release Notes
 
+### Version 2.1.0 - June 14th, 2025 📱
+
+**Mobile Responsiveness - Phase 2 Enhancement Complete**
+
+This release makes the terminal application fully responsive and mobile-friendly with comprehensive touch support.
+
+#### 📱 **Mobile Responsiveness Improvements**
+
+- **Mobile-First CSS**: Complete responsive design overhaul with mobile-first approach
+- **Touch Event Support**: Full touch interaction alongside keyboard events
+- **Responsive Breakpoints**: Optimized for mobile (480px), tablet (768px), and desktop (1024px+)
+- **Mobile UX Optimizations**: Enhanced input handling, touch targets, and scrolling
+
+#### 🎯 **Key Mobile Features**
+
+- **Touch-to-Focus**: Tap anywhere on terminal to focus input field
+- **Virtual Keyboard Support**: Proper handling of mobile keyboards and form submission
+- **iOS Optimizations**: Prevents zoom on input focus, optimized touch targets
+- **Smooth Scrolling**: Hardware-accelerated scrolling with proper overflow handling
+- **Responsive Layout**: Adaptive sizing and spacing for all screen sizes
+
+#### 🔧 **Technical Enhancements**
+
+- **Enhanced Event Handling**: Touch events added alongside keyboard events
+- **Mobile Input Management**: Improved focus, selection, and scrolling behavior
+- **Performance Optimized**: Faster animations and efficient touch event handling
+- **Cross-Browser Support**: Full compatibility with mobile browsers (iOS Safari, Android Chrome, etc.)
+
+#### 📊 **Impact**
+
+- **Mobile Usability**: Dramatically improved user experience on mobile devices
+- **Touch Interaction**: Fully functional touch-based navigation
+- **Responsive Design**: Seamless experience across all device sizes
+- **Accessibility**: Enhanced with proper touch targets and mobile-friendly interactions
+
+---
+
 ### Version 2.0.0 - June 14th, 2025 🎉
 
 **Major Architecture Refactor - Phase 1 Enhancement Complete**
@@ -106,43 +143,6 @@ This release completes **Phase 1** of the enhancement roadmap. Upcoming phases i
 - **Phase 2**: Mobile Responsiveness ✅ **COMPLETED**
 - **Phase 3**: Enhanced Functionality (command history, tab completion)
 - **Phase 4**: Performance & Accessibility improvements
-
----
-
-### Version 2.1.0 - June 14th, 2025 📱
-
-**Mobile Responsiveness - Phase 2 Enhancement Complete**
-
-This release makes the terminal application fully responsive and mobile-friendly with comprehensive touch support.
-
-#### 📱 **Mobile Responsiveness Improvements**
-
-- **Mobile-First CSS**: Complete responsive design overhaul with mobile-first approach
-- **Touch Event Support**: Full touch interaction alongside keyboard events
-- **Responsive Breakpoints**: Optimized for mobile (480px), tablet (768px), and desktop (1024px+)
-- **Mobile UX Optimizations**: Enhanced input handling, touch targets, and scrolling
-
-#### 🎯 **Key Mobile Features**
-
-- **Touch-to-Focus**: Tap anywhere on terminal to focus input field
-- **Virtual Keyboard Support**: Proper handling of mobile keyboards and form submission
-- **iOS Optimizations**: Prevents zoom on input focus, optimized touch targets
-- **Smooth Scrolling**: Hardware-accelerated scrolling with proper overflow handling
-- **Responsive Layout**: Adaptive sizing and spacing for all screen sizes
-
-#### 🔧 **Technical Enhancements**
-
-- **Enhanced Event Handling**: Touch events added alongside keyboard events
-- **Mobile Input Management**: Improved focus, selection, and scrolling behavior
-- **Performance Optimized**: Faster animations and efficient touch event handling
-- **Cross-Browser Support**: Full compatibility with mobile browsers (iOS Safari, Android Chrome, etc.)
-
-#### 📊 **Impact**
-
-- **Mobile Usability**: Dramatically improved user experience on mobile devices
-- **Touch Interaction**: Fully functional touch-based navigation
-- **Responsive Design**: Seamless experience across all device sizes
-- **Accessibility**: Enhanced with proper touch targets and mobile-friendly interactions
 
 ---
 
