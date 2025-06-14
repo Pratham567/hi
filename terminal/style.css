@@ -327,6 +327,17 @@ input {
   .container {
     padding: 0.05rem 0.5rem; /* Extremely minimal top padding for very small screens */
   }
+
+  /* Remove all top margin from first prompt */
+  .container > p:first-child {
+    margin-top: 0;
+  }
+
+  /* Ultra-compact spacing between elements */
+  .container p {
+    margin-top: 0.1rem;
+    margin-bottom: 0.3rem;
+  }
 }
 
 @media only screen and (max-width: 767px) {
@@ -340,6 +351,17 @@ input {
   /* Reduce gap between header and first prompt on mobile */
   .container {
     padding: 0.05rem 0.75rem; /* Extremely minimal top/bottom padding, maintain side padding */
+  }
+
+  /* Remove top margin from first prompt to eliminate gap */
+  .container > p:first-child {
+    margin-top: 0;
+  }
+
+  /* Reduce margins between prompts on mobile */
+  .container p {
+    margin-top: 0.2rem;
+    margin-bottom: 0.5rem;
   }
 
   /* Improve text selection on mobile */
