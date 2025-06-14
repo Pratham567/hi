@@ -22,6 +22,7 @@ export const TERMINAL_CONFIG = {
 
 export const UI_ELEMENTS = {
     TERMINAL_HEAD: "terminalHead",
+    HEADER_VERSION: "headerVersion",
     INPUT_COMMAND_STRIP: "inputCommandStrip",
     CODE_INPUT_FIELD: "codeInputField",
     RESULT_PARA: "resultParaId",
