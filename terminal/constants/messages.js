@@ -3,11 +3,11 @@
  */
 
 export const GREET_KEYWORDS = [
-    'Hello (English)', 'Bonjour (French)', 'Guten Tag (German)', 'Ciao (Italian)',
-    'Hola (Spanish)', 'Salut (Romanian)', 'Hallo (Dutch)', 'Hej (Swedish)', 'Olá (Portuguese)',
-    'Ni hao (Mandarin Chinese)', 'Konnichiwa (Japanese)', 'Annyeonghaseyo (Korean)',
-    'Salaam (Arabic)', 'Shalom (Hebrew)', 'Namaste (Hindi)', 'Sawubona (Zulu)',
-    'Jambo (Swahili)', 'Ayubowan (Sinhala)', 'Marhaba (Moroccan Arabic)', 'Saluton (Esperanto)'
+    'Hello (English, USA)', 'Bonjour (French, France)', 'Guten Tag (German, Germany)', 'Ciao (Italian, Italy)',
+    'Hola (Spanish, Spain)', 'Salut (Romanian, Romania)', 'Hallo (Dutch, Netherlands)', 'Hej (Swedish, Sweden)', 'Olá (Portuguese, Portugal)',
+    'Ni hao (Mandarin Chinese, China)', 'Konnichiwa (Japanese, Japan)', 'Annyeonghaseyo (Korean, South Korea)',
+    'Salaam (Arabic, Saudi Arabia)', 'Shalom (Hebrew, Israel)', 'Namaste (Hindi, India)', 'Sawubona (Zulu, South Africa)',
+    'Jambo (Swahili, Kenya)', 'Ayubowan (Sinhala, Sri Lanka)', 'Marhaba (Moroccan Arabic, Morocco)', 'Saluton (Esperanto, International)'
 ];
 
 export const FAILED_RESULT_PREFIX_ACTIONS = [
