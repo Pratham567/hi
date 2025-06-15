@@ -32,9 +32,11 @@ export class CommandRouter {
     getAllAvailableCommands() {
         const commands = new Set();
 
-        // Add commands from command groups
-        Object.values(COMMAND_GROUPS).forEach(group => {
-            group.forEach(cmd => commands.add(cmd));
+        // Add commands from command groups, excluding navigation commands
+        Object.entries(COMMAND_GROUPS).forEach(([groupName, group]) => {
+            if (groupName !== 'NAVIGATION' && groupName !== 'BLOCKED') {
+                group.forEach(cmd => commands.add(cmd));
+            }
         });
 
         // Add common commands
@@ -98,6 +100,16 @@ export class CommandRouter {
                     };
                 }
             }
+        }
+
+        // Check if it's a navigation command used outside of navigation mode
+        if (COMMAND_GROUPS.NAVIGATION.includes(normalizedCmd)) {
+            const utilityHandler = this.handlers.find(h => h instanceof UtilityCommandHandler);
+            return {
+                resultText: `Navigation command '${normalizedCmd}' can only be used within the projects browser. Type 'projects' to start browsing projects, then use navigation commands like 'next', 'prev', 'list', or 'exit'.`,
+                handler: utilityHandler,
+                command: normalizedCmd
+            };
         }
 
         // If no match found, provide suggestions
