@@ -2,80 +2,138 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0">
   <title>Pratham! Welcome to my World!</title>
+  <meta name="description" content="Interactive terminal portfolio showcasing Pratham's professional experience, projects, and skills">
+  <meta name="keywords" content="portfolio, terminal, developer, Pratham, interactive">
+
+  <!-- Accessibility and Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="terminal/style.css">
 </head>
 <body>
 
-<div class="vignette">
+<!-- Skip to main content for screen readers - removed from tab order to prevent interference -->
+<a href="#main-terminal" class="skip-link" tabindex="-1" id="skip-link">Skip to main terminal</a>
+
+<div class="vignette" aria-hidden="true">
 </div>
 <div class="content come-in">
-  <header>
-    <div class="buttons">
-      <div></div>
-      <div></div>
-      <div></div>
+  <header role="banner">
+    <div class="buttons" aria-hidden="true">
+      <div aria-hidden="true"></div>
+      <div aria-hidden="true"></div>
+      <div aria-hidden="true"></div>
     </div>
-    <h1>sama@Pratham's-MacBook-Pro: ~/projects (fish)</h1>
-    <div class="version" id="headerVersion">v2.3.0</div>
+    <h1 id="terminal-title">sama@Pratham's-MacBook-Pro: ~/projects (fish)</h1>
+    <div class="version" id="headerVersion" aria-label="Application version">v2.3.0</div>
   </header>
-  <section class="container" id="initialSection" >
-    <p class="prompt", id="terminalHead">
-      <span class="green">sama@Pratham's-MacBook-Pro</span>
-      <span class="yellow">(main)</span>
-      <span class="red">~> </span> <!-- cat ./about.txt(v), comes from javascript variable -->
+  <main id="main-terminal" role="main" aria-label="Interactive terminal interface">
+    <section class="container" id="initialSection" aria-live="polite">
+      <p class="prompt" id="terminalHead" role="log" aria-label="Terminal prompt">
+        <span class="green" aria-label="Username and hostname">sama@Pratham's-MacBook-Pro</span>
+        <span class="yellow" aria-label="Git branch">(main)</span>
+        <span class="red" aria-label="Command prompt">~> </span> <!-- cat ./about.txt(v), comes from javascript variable -->
 
-    </p>
-    <!-- <p style="text-align: center"> -->
-    <p class="prompt">
-      <span class="green">sama@Pratham's-MacBook-Pro</span>
-      <span class="yellow">(main)</span>
-      <span class="red">~> </span>
-      Hi,
-      You just stepped into Pratham's public terminal. I am currently being built up. Once ready, I will walk you through the life of Pratham
-      aka Sama. You will be able to ask me about his areas of interests, hobbies, professional ecperiences and much more. 
-      Currently, I am built to support desktop version. I'll be soon available on mobile. 
-      Pardon me for any inconvenience and you can always reach out to the developer (go4pratham0897@gmail.com) for any queries/suggestions. 
-      As I continue to develop, you can always checkout my current features.
-      Looking forward to an amazing interaction.
-    </p>
-    <!-- <p>
-      Be sure to check out my <a href="tbd/index.html">Projects</a> and read my
-      <a href="tbd/index.html">Blog</a> while you're here.
-    </p> -->
-    <p>
-      Thanks!
-    </p>
-    <p class="prompt" id="getStartedNodeId">
-      <span class="green">sama@Pratham's-MacBook-Pro</span>
-      <span class="yellow">(main)</span>
-      <span class="red">~> </span>
-      To get started; type help and press Enter!!
-    </p>
+      </p>
+      <!-- <p style="text-align: center"> -->
+      <p class="prompt" role="log">
+        <span class="green" aria-hidden="true">sama@Pratham's-MacBook-Pro</span>
+        <span class="yellow" aria-hidden="true">(main)</span>
+        <span class="red" aria-hidden="true">~> </span>
+        Hi,
+        You just stepped into Pratham's public terminal. I am currently being built up. Once ready, I will walk you through the life of Pratham
+        aka Sama. You will be able to ask me about his areas of interests, hobbies, professional experiences and much more.
+        Currently, I am built to support desktop version. I'll be soon available on mobile.
+        Pardon me for any inconvenience and you can always reach out to the developer (go4pratham0897@gmail.com) for any queries/suggestions.
+        As I continue to develop, you can always checkout my current features.
+        Looking forward to an amazing interaction.
+      </p>
+      <!-- <p>
+        Be sure to check out my <a href="tbd/index.html">Projects</a> and read my
+        <a href="tbd/index.html">Blog</a> while you're here.
+      </p> -->
+      <p>
+        Thanks!
+      </p>
+      <p class="prompt" id="getStartedNodeId" role="log">
+        <span class="green" aria-hidden="true">sama@Pratham's-MacBook-Pro</span>
+        <span class="yellow" aria-hidden="true">(main)</span>
+        <span class="red" aria-hidden="true">~> </span>
+        To get started; type help and press Enter!!
+      </p>
 
-  </section>
+    </section>
+  </main>
 
-  <p class="prompt" id="inputCommandStrip" style="display: none">
-    <span class="green">sama@Pratham's-MacBook-Pro</span>
-      <span class="yellow">(main)</span>
-      <span class="red">~> </span>
-    <span> <input type="text" id="codeInputField" value="Type Command here!!" >  </span>
+  <p class="prompt" id="inputCommandStrip" style="display: none" role="form" aria-label="Command input">
+    <span class="green" aria-hidden="true">sama@Pratham's-MacBook-Pro</span>
+      <span class="yellow" aria-hidden="true">(main)</span>
+      <span class="red" aria-hidden="true">~> </span>
+    <span>
+      <label for="codeInputField" class="sr-only">Enter terminal command</label>
+      <input
+        type="text"
+        id="codeInputField"
+        value="Type Command here!!"
+        aria-label="Terminal command input"
+        aria-describedby="command-help"
+        autocomplete="off"
+        spellcheck="false"
+        role="textbox"
+        aria-expanded="false"
+        aria-haspopup="listbox"
+      >
+      <div id="command-help" class="sr-only">
+        Type commands like 'help', 'about', 'projects'. Use arrow keys for history, tab for completion.
+      </div>
+    </span>
   </p>
 
-  <p class="prompt" id="executedCommandPara" style="display: none">
-    <span class="green">sama@Pratham's-MacBook-Pro</span>
-    <span class="yellow">(main)</span>
-    <span class="red">~> </span>
+  <!-- Loading Indicator -->
+  <div id="loadingIndicator" class="loading-indicator" style="display: none" aria-live="polite" role="status">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span class="loading-text">Processing command...</span>
+  </div>
+
+  <p class="prompt" id="executedCommandPara" style="display: none" role="log" aria-live="polite">
+    <span class="green" aria-hidden="true">sama@Pratham's-MacBook-Pro</span>
+    <span class="yellow" aria-hidden="true">(main)</span>
+    <span class="red" aria-hidden="true">~> </span>
     This is the executedCommandPara!!
   </p>
 
-  <p class="prompt" id="resultParaId" style="display: none">
-    <span class="green">sama@Pratham's-MacBook-Pro</span>
-    <span class="yellow">(main)</span>
-    <span class="red">~> </span>
+  <p class="prompt" id="resultParaId" style="display: none" role="log" aria-live="polite">
+    <span class="green" aria-hidden="true">sama@Pratham's-MacBook-Pro</span>
+    <span class="yellow" aria-hidden="true">(main)</span>
+    <span class="red" aria-hidden="true">~> </span>
     <span class="result-content">This is the result Para!!!</span>
   </p>
 
+  <!-- Error Display -->
+  <div id="errorDisplay" class="error-display" style="display: none" role="alert" aria-live="assertive">
+    <span class="error-icon" aria-hidden="true">⚠️</span>
+    <span class="error-message"></span>
+    <button class="error-retry" aria-label="Retry last command" tabindex="-1">Retry</button>
+  </div>
+
 </div>
+
+<!-- Keyboard shortcuts help (hidden by default) -->
+<div id="keyboardShortcuts" class="keyboard-shortcuts" style="display: none" role="dialog" aria-labelledby="shortcuts-title" aria-hidden="true">
+  <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+  <ul>
+    <li><kbd>Ctrl + ?</kbd> - Show this help</li>
+    <li><kbd>↑/↓</kbd> - Navigate command history</li>
+    <li><kbd>Tab</kbd> - Auto-complete commands</li>
+    <li><kbd>Ctrl + L</kbd> - Clear terminal</li>
+    <li><kbd>Alt + S</kbd> - Skip to main terminal</li>
+    <li><kbd>Alt + 1</kbd> - Focus input field</li>
+    <li><kbd>Escape</kbd> - Cancel current operation</li>
+  </ul>
+  <button id="closeShortcuts" aria-label="Close keyboard shortcuts" tabindex="-1">Close</button>
+</div>
+
 <script type="module" src="terminal/app.js"></script>
 </body>

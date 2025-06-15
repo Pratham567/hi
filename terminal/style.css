@@ -4,6 +4,74 @@
   -webkit-touch-callout: none; /* Disable callout on iOS */
 }
 
+/* Accessibility: Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link for keyboard navigation - completely hidden by default */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 1000;
+  border-radius: 4px;
+  font-size: 14px;
+  /* Completely remove from tab order and hide */
+  display: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Only show skip link when explicitly activated via keyboard shortcut */
+.skip-link.activated {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+  top: 6px;
+}
+
+.skip-link.activated:focus {
+  top: 6px;
+}
+
+/* Ensure header buttons are completely non-interactive */
+.buttons div {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .cursor.blink {
+    animation: none;
+  }
+}
+
 html {
     height: 100%;
     width: 100%;
@@ -45,6 +113,128 @@ p {
 /* Keep prompt spans on same line, but allow line breaks in content */
 #resultParaId .result-content {
   white-space: pre-line;
+}
+
+/* Loading indicator styles */
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: 'Fira Mono', monospace;
+  font-size: 0.8rem;
+  color: #98d7ff;
+}
+
+.loading-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid transparent;
+  border-top: 2px solid #98d7ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error display styles */
+.error-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 87, 51, 0.1);
+  border: 1px solid rgba(255, 87, 51, 0.3);
+  border-radius: 4px;
+  margin: 0.5rem 0;
+  font-family: 'Fira Mono', monospace;
+  font-size: 0.8rem;
+  color: #ff5733;
+}
+
+.error-retry {
+  background: #ff5733;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  margin-left: auto;
+}
+
+.error-retry:hover,
+.error-retry:focus {
+  background: #e74c3c;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Keyboard shortcuts dialog */
+.keyboard-shortcuts {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.95);
+  border: 2px solid #98d7ff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  z-index: 1000;
+  max-width: 400px;
+  width: 90%;
+  font-family: 'Fira Mono', monospace;
+  color: #fff;
+}
+
+.keyboard-shortcuts h2 {
+  margin-top: 0;
+  color: #98d7ff;
+  font-size: 1.1rem;
+}
+
+.keyboard-shortcuts ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.keyboard-shortcuts li {
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keyboard-shortcuts kbd {
+  background: #333;
+  border: 1px solid #555;
+  border-radius: 3px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+#closeShortcuts {
+  background: #98d7ff;
+  color: #000;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Fira Mono', monospace;
+  float: right;
+}
+
+#closeShortcuts:hover,
+#closeShortcuts:focus {
+  background: #7bc3f7;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 a {
@@ -479,5 +669,81 @@ input {
   #codeInputField:focus {
     background: rgba(255, 255, 255, 0.1);
     outline: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* Enhanced accessibility and focus management */
+#codeInputField:focus {
+  outline: 2px solid #98d7ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Focus styles for interactive elements */
+.content header .buttons > div:focus,
+button:focus,
+[role="button"]:focus {
+  outline: 2px solid #98d7ff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Make terminal window control buttons focusable and interactive */
+.content header .buttons > div {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.content header .buttons > div:hover,
+.content header .buttons > div:focus {
+  opacity: 0.8;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .content {
+    background: #000;
+    border: 2px solid #fff;
+  }
+
+  .container .prompt .green {
+    color: #00ff00;
+  }
+
+  .container .prompt .yellow {
+    color: #ffff00;
+  }
+
+  .container .prompt .red {
+    color: #ff0000;
+  }
+
+  a {
+    color: #00ffff;
+  }
+
+  #codeInputField:focus {
+    outline: 3px solid #ffffff;
+  }
+}
+
+/* Performance optimizations */
+.cursor {
+  will-change: opacity;
+}
+
+.loading-spinner {
+  will-change: transform;
+}
+
+/* Optimize animations for better performance */
+@media (prefers-reduced-motion: no-preference) {
+  .cursor.blink {
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
   }
 }

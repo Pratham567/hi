@@ -113,6 +113,9 @@ export class UIManager {
         const rcmd = `Executed Command: ${cmd}`;
         const lastEl = this.getLastTextChildNode(this.executedCommandPara);
         lastEl.textContent = rcmd;
+
+        // Add accessibility attributes to the parent element (since lastEl is a text node)
+        this.executedCommandPara.setAttribute('aria-label', `Executed command: ${cmd}`);
     }
 
     /**
@@ -179,5 +182,24 @@ export class UIManager {
 
             this.highlightCodeInputField();
         }, delay);
+    }
+
+    /**
+     * Clear all terminal sections (for terminal clear functionality)
+     */
+    clearAllSections() {
+        // Hide all dynamic sections
+        this.executedCommandPara.style.display = 'none';
+        this.resultPara.style.display = 'none';
+        this.inputCommandStrip.style.display = 'none';
+
+        // Clear content
+        this.clearAllChildNodes(this.newSection);
+
+        // Reset to initial state
+        this.setupNewSection();
+
+        // Show initial section
+        this.initialSection.style.display = 'block';
     }
 }
