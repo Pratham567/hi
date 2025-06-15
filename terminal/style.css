@@ -42,6 +42,11 @@ p {
   font-size: medium;
 }
 
+/* Keep prompt spans on same line, but allow line breaks in content */
+#resultParaId .result-content {
+  white-space: pre-line;
+}
+
 a {
   color: #98d7ff;
   text-decoration: none;

@@ -12,6 +12,7 @@ export const COMMAND_GROUPS = {
     GITHUB: ['github'],
     RANDOM: ['random'],
     DATE: ['date', 'time'],
+    NAVIGATION: ['next', 'prev', 'previous', 'n', 'p', 'list', 'all', 'exit', 'quit', 'q'],
     BLOCKED: [
         'sudo', 'root', 'su', 'admin', 'superuser', 'shutdown', 'reboot', 'restart',
         'patch', 'update', 'daemon', 'systemctl', 'edit', 'modify'
@@ -23,6 +24,42 @@ export const COMMAND_TYPES = {
     ITERATABLE: ['bio', 'man', 'projects', 'home', 'sama']
 };
 
-export const SUPPORTED_COMMANDS = "help, resume, bio, linkedin, random, github, contact, date. But don't try to gain access by running commands like sudo";
+export const SUPPORTED_COMMANDS = "help, resume, bio, linkedin, random, github, contact, date, projects, sama. But don't try to gain access by running commands like sudo";
 
-export const COMING_SOON_COMMANDS = "These commands will come soon: projects, sama, clear, new, man, home";
+export const COMING_SOON_COMMANDS = "These commands will come soon: clear, new, man, home";
+
+export const COMMAND_ALIASES = {
+    // Help aliases
+    'h': 'help',
+    '?': 'help',
+    'ls': 'help',
+    'dir': 'help',
+    'list': 'help',
+
+    // Bio aliases
+    'me': 'bio',
+    'who': 'bio',
+    'profile': 'bio',
+
+    // Contact aliases
+    'mail': 'contact',
+    'reach': 'contact',
+    'connect': 'contact',
+
+    // Social media aliases
+    'li': 'linkedin',
+    'in': 'linkedin',
+    'git': 'github',
+    'gh': 'github',
+    'code': 'github',
+
+    // Utility aliases
+    'now': 'date',
+    'today': 'date',
+    'rand': 'random',
+    'rnd': 'random',
+    'fact': 'random',
+
+    // Resume aliases
+    'pdf': 'resume'
+};
