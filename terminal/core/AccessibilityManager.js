@@ -115,11 +115,19 @@ export class AccessibilityManager {
      * @param {KeyboardEvent} event - Keyboard event
      */
     handleTabNavigation(event) {
+        // Allow terminal tab completion when input field is focused
+        const inputField = document.getElementById(UI_ELEMENTS.CODE_INPUT_FIELD);
+        if (inputField && document.activeElement === inputField &&
+            inputField.style.display !== 'none' && !event.shiftKey) {
+            // Let the terminal handle tab completion
+            return;
+        }
+
         if (this.focusableElements.length === 0) return;
 
         const activeElement = document.activeElement;
         const currentIndex = this.focusableElements.indexOf(activeElement);
-        
+
         let nextIndex;
         if (event.shiftKey) {
             // Shift+Tab - go backwards
@@ -128,7 +136,7 @@ export class AccessibilityManager {
             // Tab - go forwards
             nextIndex = currentIndex >= this.focusableElements.length - 1 ? 0 : currentIndex + 1;
         }
-        
+
         if (nextIndex >= 0 && nextIndex < this.focusableElements.length) {
             event.preventDefault();
             this.focusableElements[nextIndex].focus();

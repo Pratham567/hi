@@ -261,6 +261,13 @@ displayResult() {
 
 This major release introduces comprehensive accessibility features and performance optimizations, making the terminal fully WCAG 2.1 AA compliant and highly performant.
 
+#### 🔧 **Latest Updates (v4.0.0 Patch)**
+
+- **Version Synchronization**: Fixed version mismatch between HTML static label and JavaScript configuration (now consistently v4.0.0)
+- **Skip-Link Accessibility**: Improved skip-link implementation using proper `.sr-only` technique instead of `display: none` for better screen reader compatibility
+- **Tab Navigation Fix**: Resolved conflict between accessibility tab navigation and terminal tab completion functionality
+- **WCAG Compliance**: Enhanced accessibility implementation following Copilot suggestions for better keyboard navigation
+
 #### ♿ **Accessibility Features**
 
 - **Full WCAG 2.1 AA Compliance**: Complete accessibility implementation with ARIA labels, semantic HTML, and screen reader support
