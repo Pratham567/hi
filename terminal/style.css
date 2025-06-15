@@ -145,6 +145,7 @@ p {
   border-top: 2px solid #98d7ff;
   border-radius: 50%;
   animation: spin 1s linear infinite;
+  will-change: transform; /* Performance optimization */
 }
 
 @keyframes spin {
@@ -742,10 +743,6 @@ button:focus,
 /* Performance optimizations */
 .cursor {
   will-change: opacity;
-}
-
-.loading-spinner {
-  will-change: transform;
 }
 
 /* Optimize animations for better performance */
