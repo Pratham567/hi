@@ -113,6 +113,9 @@ export class UIManager {
         const rcmd = `Executed Command: ${cmd}`;
         const lastEl = this.getLastTextChildNode(this.executedCommandPara);
         lastEl.textContent = rcmd;
+
+        // Add accessibility attributes to the parent element (since lastEl is a text node)
+        this.executedCommandPara.setAttribute('aria-label', `Executed command: ${cmd}`);
     }
 
     /**
@@ -130,9 +133,12 @@ export class UIManager {
         this.newSection.appendChild(this.executedCommandPara);
         this.newSection.appendChild(this.resultPara);
 
-        // Display executedCommandPara and resultPara
+        // Display executedCommandPara and resultPara, and make them accessible to screen readers
         this.executedCommandPara.style.display = 'block';
+        this.executedCommandPara.removeAttribute('aria-hidden');
+
         this.resultPara.style.display = 'block';
+        this.resultPara.removeAttribute('aria-hidden');
 
         const lastElementOfResultPara = this.resultPara.querySelector('.result-content') || this.getLastTextChildNode(this.resultPara);
         lastElementOfResultPara._saved = resultText.replace(/ {2,}/g, ' ').trim();
@@ -167,6 +173,7 @@ export class UIManager {
             this.inputBlock.appendChild(cursor);
             node.parentNode.appendChild(this.inputCommandStrip);
             this.inputCommandStrip.style.display = "block";
+            this.inputCommandStrip.removeAttribute('aria-hidden');
 
             // Pre-fill 'help' only on initial load, otherwise clear for command history
             if (isInitial) {
@@ -179,5 +186,29 @@ export class UIManager {
 
             this.highlightCodeInputField();
         }, delay);
+    }
+
+    /**
+     * Clear all terminal sections (for terminal clear functionality)
+     */
+    clearAllSections() {
+        // Hide all dynamic sections and mark as hidden for screen readers
+        this.executedCommandPara.style.display = 'none';
+        this.executedCommandPara.setAttribute('aria-hidden', 'true');
+
+        this.resultPara.style.display = 'none';
+        this.resultPara.setAttribute('aria-hidden', 'true');
+
+        this.inputCommandStrip.style.display = 'none';
+        this.inputCommandStrip.setAttribute('aria-hidden', 'true');
+
+        // Clear content
+        this.clearAllChildNodes(this.newSection);
+
+        // Reset to initial state
+        this.setupNewSection();
+
+        // Show initial section
+        this.initialSection.style.display = 'block';
     }
 }
