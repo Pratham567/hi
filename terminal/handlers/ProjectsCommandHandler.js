@@ -93,6 +93,17 @@ ${this.formatProject(project)}${navigation}`;
                 return "Exited projects view. Type 'help' to see available commands.";
                 
             default:
+                // Check if the command is a numeric input
+                const projectNumber = parseInt(cmd, 10);
+                if (!isNaN(projectNumber)) {
+                    const totalProjects = PROJECTS_DATA.projects.length;
+                    if (projectNumber >= 1 && projectNumber <= totalProjects) {
+                        this.currentProjectIndex = projectNumber - 1; // Convert to zero-based index
+                        return this.getCurrentProjectDisplay();
+                    } else {
+                        return `Invalid project number. Please enter a number between 1 and ${totalProjects}.`;
+                    }
+                }
                 return null; // Let other handlers process the command
         }
     }
