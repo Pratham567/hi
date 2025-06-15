@@ -1,10 +1,13 @@
 /**
  * Main Terminal class that orchestrates all terminal functionality
+ * Enhanced with command history, tab completion, and improved navigation
  */
 
 import { UIManager } from './UIManager.js';
 import { TypeWriter } from './TypeWriter.js';
 import { CommandRouter } from '../handlers/CommandRouter.js';
+import { CommandHistory } from './CommandHistory.js';
+import { TabCompletion } from './TabCompletion.js';
 import { APP_CONFIG, TERMINAL_CONFIG, UI_ELEMENTS } from '../constants/appConfig.js';
 
 export class Terminal {
@@ -12,7 +15,9 @@ export class Terminal {
         this.uiManager = new UIManager();
         this.typeWriter = new TypeWriter();
         this.commandRouter = new CommandRouter();
-        
+        this.commandHistory = new CommandHistory();
+        this.tabCompletion = new TabCompletion();
+
         this.initialize();
     }
 
@@ -26,12 +31,46 @@ export class Terminal {
     setupEventListeners() {
         const inputBlock = document.getElementById(UI_ELEMENTS.CODE_INPUT_FIELD);
 
-        // Keyboard event listener
-        inputBlock.addEventListener("keyup", (event) => {
-            event.preventDefault();
-            if (event.keyCode === 13) { // Enter key
-                this.executeCommand(inputBlock.value);
+        // Enhanced keyboard event listener with history and tab completion
+        inputBlock.addEventListener("keydown", (event) => {
+            switch (event.key) {
+                case 'Enter':
+                    event.preventDefault();
+                    const command = inputBlock.value.trim();
+                    if (command) {
+                        this.commandHistory.addCommand(command);
+                        this.executeCommand(command);
+                    }
+                    break;
+
+                case 'ArrowUp':
+                    event.preventDefault();
+                    this.handleHistoryNavigation('up', inputBlock);
+                    break;
+
+                case 'ArrowDown':
+                    event.preventDefault();
+                    this.handleHistoryNavigation('down', inputBlock);
+                    break;
+
+                case 'Tab':
+                    event.preventDefault();
+                    this.handleTabCompletion(inputBlock);
+                    break;
+
+                default:
+                    // Reset history navigation when typing
+                    if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') {
+                        this.commandHistory.resetNavigation();
+                    }
+                    break;
             }
+        });
+
+        // Keep the original keyup listener for backward compatibility (but don't duplicate command execution)
+        inputBlock.addEventListener("keyup", (event) => {
+            // This is now handled by keydown event listener above
+            // Keeping this for any edge cases but preventing duplicate execution
         });
 
         // Touch event listeners for mobile support
@@ -56,7 +95,11 @@ export class Terminal {
             if (event.inputType === 'insertLineBreak' ||
                 (event.data && event.data.includes('\n'))) {
                 event.preventDefault();
-                this.executeCommand(inputBlock.value.replace('\n', ''));
+                const command = inputBlock.value.replace('\n', '').trim();
+                if (command) {
+                    this.commandHistory.addCommand(command);
+                    this.executeCommand(command);
+                }
             }
         });
 
@@ -71,7 +114,11 @@ export class Terminal {
 
             virtualForm.addEventListener('submit', (event) => {
                 event.preventDefault();
-                this.executeCommand(inputBlock.value);
+                const command = inputBlock.value.trim();
+                if (command) {
+                    this.commandHistory.addCommand(command);
+                    this.executeCommand(command);
+                }
             });
         }
     }
@@ -95,6 +142,82 @@ export class Terminal {
         }
     }
 
+    /**
+     * Handle command history navigation
+     * @param {string} direction - 'up' or 'down'
+     * @param {HTMLElement} inputField - Input field element
+     */
+    handleHistoryNavigation(direction, inputField) {
+        let command = null;
+
+        if (direction === 'up') {
+            command = this.commandHistory.getPreviousCommand(inputField.value);
+        } else if (direction === 'down') {
+            command = this.commandHistory.getNextCommand();
+        }
+
+        if (command !== null) {
+            inputField.value = command;
+            // Move cursor to end
+            setTimeout(() => {
+                inputField.setSelectionRange(inputField.value.length, inputField.value.length);
+            }, 0);
+        }
+    }
+
+    /**
+     * Handle tab completion
+     * @param {HTMLElement} inputField - Input field element
+     */
+    handleTabCompletion(inputField) {
+        const result = this.tabCompletion.handleTabCompletion(inputField.value);
+
+        if (result.newInput !== inputField.value) {
+            inputField.value = result.newInput;
+            // Move cursor to end
+            setTimeout(() => {
+                inputField.setSelectionRange(inputField.value.length, inputField.value.length);
+            }, 0);
+        }
+
+        // Show suggestions if there are multiple matches
+        if (result.suggestions) {
+            this.showTabCompletionSuggestions(result.suggestions);
+        }
+    }
+
+    /**
+     * Show tab completion suggestions
+     * @param {string} suggestions - Formatted suggestions string
+     */
+    showTabCompletionSuggestions(suggestions) {
+        // Create a temporary element to show suggestions
+        const suggestionElement = document.createElement('div');
+        suggestionElement.className = 'tab-suggestions';
+        suggestionElement.style.cssText = `
+            color: #888;
+            font-size: 0.9em;
+            margin: 5px 0;
+            padding: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        `;
+        suggestionElement.textContent = suggestions;
+
+        // Insert after the current input strip
+        const inputStrip = document.getElementById(UI_ELEMENTS.INPUT_COMMAND_STRIP);
+        if (inputStrip && inputStrip.parentNode) {
+            inputStrip.parentNode.insertBefore(suggestionElement, inputStrip.nextSibling);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (suggestionElement.parentNode) {
+                    suggestionElement.parentNode.removeChild(suggestionElement);
+                }
+            }, 3000);
+        }
+    }
+
     startIntroSequence() {
         setTimeout(() => {
             const getStartedNode = this.typeWriter.prepareNodeForTyping(UI_ELEMENTS.GET_STARTED_NODE);
@@ -109,10 +232,11 @@ export class Terminal {
 
     onIntroTypingComplete(node, cmd) {
         this.uiManager.appendInputStrip(
-            node, 
-            TERMINAL_CONFIG.INPUT_APPEND_DELAY, 
-            cmd, 
-            this.typeWriter.cursor
+            node,
+            TERMINAL_CONFIG.INPUT_APPEND_DELAY,
+            cmd,
+            this.typeWriter.cursor,
+            true  // isInitial = true for the intro sequence
         );
     }
 
@@ -122,20 +246,28 @@ export class Terminal {
      */
     executeCommand(cmd = 'help') {
         const normalizedCmd = cmd.toLowerCase().trim();
-        
+
         // Switch to new section
         this.uiManager.switchToNewSection();
-        
-        // Route command and get result
-        const { resultText, handler, command } = this.commandRouter.route(normalizedCmd);
-        
-        // Update UI with executed command
-        this.uiManager.updateExecutedCommandPara(command);
-        
+
+        // Route command and get result with enhanced features
+        const routeResult = this.commandRouter.route(normalizedCmd);
+        const { resultText, handler, command, originalCommand, wasAlias, wasFuzzyMatch } = routeResult;
+
+        // Update UI with executed command (show original if it was an alias/fuzzy match)
+        const displayCommand = originalCommand || command;
+        this.uiManager.updateExecutedCommandPara(displayCommand);
+
+        // Add context information for aliases and fuzzy matches
+        let contextualResultText = resultText;
+        if (wasAlias && originalCommand !== command) {
+            contextualResultText = `Alias '${originalCommand}' → '${command}'\n\n${resultText}`;
+        }
+
         // Display result with typing animation
         this.uiManager.displayResult(
-            resultText, 
-            command, 
+            contextualResultText,
+            command,
             (node, cmd) => this.onResultTypingComplete(node, cmd, handler)
         );
     }

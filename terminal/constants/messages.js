@@ -155,3 +155,77 @@ export const RANDOM_FACTS = [
     "Pratham can design and develop a production grade product, including microservices, libraries, testing pipelines, deployment, etc.",
     "Pratham is not active on Social Media."
 ];
+
+export const PROJECTS_DATA = {
+    intro: "Welcome to Pratham's project showcase! Here are some of the key projects I've worked on:",
+
+    samaResponse: "SAMA is what my friends call me! It's a nickname that stuck from college days. You can explore my projects using the 'projects' command to see what I've been building.",
+
+    projects: [
+        {
+            name: "Distributed Network Applications at Cisco",
+            description: "Building highly scalable 5G network applications with focus on performance and reliability.",
+            techStack: ["Go", "Kubernetes", "Docker", "gRPC", "Prometheus", "Grafana"],
+            status: "Active Development",
+            link: null,
+            highlights: [
+                "Designed microservices architecture for 5G core network functions",
+                "Implemented distributed monitoring and alerting systems",
+                "Built common libraries to accelerate development across teams",
+                "Optimized performance for high-throughput network traffic"
+            ]
+        },
+        {
+            name: "Terminal Portfolio Website",
+            description: "Interactive terminal-style portfolio website built with vanilla JavaScript.",
+            techStack: ["JavaScript", "HTML5", "CSS3", "ES6 Modules"],
+            status: "Completed",
+            link: "https://github.com/Pratham567/terminal-portfolio",
+            highlights: [
+                "Modular architecture with command handlers",
+                "Typing animations and interactive terminal experience",
+                "Responsive design for mobile and desktop",
+                "Command history and tab completion features"
+            ]
+        },
+        {
+            name: "CI/CD Pipeline Framework",
+            description: "Automated testing and deployment pipelines for microservices ecosystem.",
+            techStack: ["Jenkins", "Docker", "Kubernetes", "Helm", "GitLab CI"],
+            status: "Production",
+            link: null,
+            highlights: [
+                "Zero-downtime deployments with blue-green strategy",
+                "Automated testing including unit, integration, and e2e tests",
+                "Infrastructure as Code with Terraform",
+                "Multi-environment promotion workflows"
+            ]
+        },
+        {
+            name: "Biofuel Production Research",
+            description: "Research project on sustainable biofuel production from agricultural waste.",
+            techStack: ["MATLAB", "Chemical Process Simulation", "Data Analysis"],
+            status: "Published",
+            link: "https://example.com/research-paper",
+            highlights: [
+                "Published research paper in peer-reviewed journal",
+                "Developed novel process for wheat straw conversion",
+                "Achieved 15% improvement in yield efficiency",
+                "Presented findings at international conference"
+            ]
+        },
+        {
+            name: "Alumni Mentorship Platform",
+            description: "Platform connecting IIT Roorkee alumni with current students for mentorship.",
+            techStack: ["Node.js", "React", "MongoDB", "Express.js"],
+            status: "Active",
+            link: null,
+            highlights: [
+                "Facilitated 500+ mentor-mentee connections",
+                "Built matching algorithm based on interests and career goals",
+                "Integrated video calling and messaging features",
+                "Deployed on AWS with auto-scaling capabilities"
+            ]
+        }
+    ]
+};

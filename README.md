@@ -6,20 +6,40 @@ A personal interactive terminal website showcasing Pratham's professional profil
 
 - **Interactive Terminal Interface** - Command-based navigation with typing animations
 - **Personal Information** - Bio, contact details, resume, and random facts
+- **Project Showcase** - Interactive project browser with navigation
 - **External Links** - Direct links to LinkedIn, GitHub, and resume
+- **Command History** - Navigate previous commands with arrow keys
+- **Tab Completion** - Auto-complete commands with Tab key
+- **Smart Aliases** - Shorthand commands and typo tolerance
 - **Fully Responsive Design** - Optimized for mobile, tablet, and desktop with touch support
 - **Modular Architecture** - Clean, maintainable ES6 module system
 
 ## 🎯 Available Commands
 
-- `help` - Show available commands
+### Core Commands
+- `help` - Show available commands and features
 - `bio` / `about` / `info` - Display biographical information
 - `contact` / `email` - Show contact information
+- `projects` - Interactive project showcase with navigation
+- `random` - Display random facts about Pratham
+- `date` / `time` - Show current date and time
+
+### External Links
 - `resume` / `cv` - Open resume in new tab
 - `linkedin` - Open LinkedIn profile
 - `github` - Open GitHub profile
-- `random` - Display random facts about Pratham
-- `date` / `time` - Show current date and time
+
+### Navigation (within projects)
+- `next` / `n` - Next project
+- `prev` / `p` - Previous project
+- `list` / `all` - Show all projects
+- `exit` / `q` - Exit project mode
+
+### Smart Features
+- **Command History**: Use ↑/↓ arrow keys to navigate previous commands
+- **Tab Completion**: Press Tab to auto-complete commands
+- **Aliases**: Use shortcuts like `h` (help), `li` (linkedin), `git` (github)
+- **Typo Tolerance**: Misspelled commands suggest corrections
 
 ## 🏗️ Architecture
 
@@ -30,19 +50,23 @@ terminal/
 ├── app.js                 # Main entry point
 ├── constants/             # Configuration and data
 │   ├── appConfig.js      # App settings and URLs
-│   ├── commands.js       # Command definitions
-│   └── messages.js       # Text content and responses
+│   ├── commands.js       # Command definitions and aliases
+│   └── messages.js       # Text content and projects data
 ├── core/                  # Core functionality
 │   ├── Terminal.js       # Main terminal orchestration
 │   ├── UIManager.js      # DOM manipulation
-│   └── TypeWriter.js     # Typing animations
+│   ├── TypeWriter.js     # Typing animations
+│   ├── CommandHistory.js # Command history management
+│   ├── TabCompletion.js  # Tab completion logic
+│   └── CommandMatcher.js # Fuzzy matching and aliases
 └── handlers/              # Command processing
     ├── BaseCommandHandler.js
     ├── CommandRouter.js
     ├── HelpCommandHandler.js
     ├── InfoCommandHandler.js
     ├── ExternalCommandHandler.js
-    └── UtilityCommandHandler.js
+    ├── UtilityCommandHandler.js
+    └── ProjectsCommandHandler.js  # Interactive projects
 ```
 
 ## 🚀 Getting Started
@@ -50,14 +74,54 @@ terminal/
 1. Clone the repository
 2. Serve the files using a local HTTP server (required for ES6 modules):
    ```bash
-   python3 -m http.server 8000
+   python3 -m http.server 8001
    # or
-   npx serve .
+   npx serve . -p 8001
    ```
-3. Open `http://localhost:8000` in your browser
+3. Open `http://localhost:8001` in your browser
 4. Type `help` to see available commands
 
 ## 📋 Release Notes
+
+### Version 3.0.0 - June 15th, 2025 🚀
+
+**Enhanced Functionality - Phase 3 Complete**
+
+This major release introduces advanced interactive features, transforming the terminal into a powerful, user-friendly interface with modern conveniences.
+
+#### 🎯 **Major New Features**
+
+- **Interactive Project Showcase**: New `projects` command with full navigation system
+- **Command History**: Navigate previous commands with ↑/↓ arrow keys (stores 50 commands)
+- **Tab Completion**: Auto-complete commands with Tab key, shows suggestions for multiple matches
+- **Smart Command Aliases**: Extensive shorthand system (`h`→help, `li`→linkedin, `git`→github, etc.)
+- **Typo Tolerance**: Fuzzy matching suggests corrections for misspelled commands
+- **Enhanced Navigation**: Full project browser with next/prev/list/exit commands
+
+#### 🔧 **Technical Enhancements**
+
+- **New Core Modules**: CommandHistory.js, TabCompletion.js, CommandMatcher.js
+- **Enhanced Command Router**: Smart routing with alias resolution and fuzzy matching
+- **Projects Handler**: Complete interactive project management system
+- **Advanced Input Handling**: Sophisticated keyboard event processing
+- **Levenshtein Algorithm**: Intelligent typo detection and correction
+
+#### 📊 **User Experience Improvements**
+
+- **Effortless Navigation**: Arrow keys for command history, Tab for completion
+- **Intuitive Shortcuts**: Natural aliases and typo forgiveness
+- **Rich Project Display**: Detailed project information with tech stacks and highlights
+- **Visual Feedback**: Clear suggestions and navigation instructions
+- **Maintained Compatibility**: All existing functionality preserved
+
+#### 🎮 **Interactive Features**
+
+- **Project Browser**: Navigate through 5 detailed professional projects
+- **Smart Suggestions**: Context-aware command recommendations
+- **Seamless Flow**: Smooth transitions between commands and modes
+- **Mobile Optimized**: All new features work perfectly on touch devices
+
+---
 
 ### Version 2.3.0 - June 14th, 2025 📱
 
@@ -195,12 +259,12 @@ This release represents a complete rewrite of the application architecture, tran
 - **Reusable Components**: Modular design enables code reuse
 - **Future-Ready**: Architecture supports upcoming mobile and accessibility enhancements
 
-#### 📈 **Next Steps**
+#### 📈 **Enhancement Roadmap Status**
 
-This release completes **Phase 1** of the enhancement roadmap. Upcoming phases include:
+- **Phase 1**: Code Structure & Modularity ✅ **COMPLETED**
 - **Phase 2**: Mobile Responsiveness ✅ **COMPLETED**
-- **Phase 3**: Enhanced Functionality (command history, tab completion)
-- **Phase 4**: Performance & Accessibility improvements
+- **Phase 3**: Enhanced Functionality ✅ **COMPLETED**
+- **Phase 4**: Performance & Accessibility improvements 🔄 **NEXT**
 
 ---
 

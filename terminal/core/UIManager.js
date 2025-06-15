@@ -134,7 +134,7 @@ export class UIManager {
         this.executedCommandPara.style.display = 'block';
         this.resultPara.style.display = 'block';
 
-        const lastElementOfResultPara = this.getLastTextChildNode(this.resultPara);
+        const lastElementOfResultPara = this.resultPara.querySelector('.result-content') || this.getLastTextChildNode(this.resultPara);
         lastElementOfResultPara._saved = resultText.replace(/ {2,}/g, ' ').trim();
         lastElementOfResultPara.textContent = '';
 
@@ -159,20 +159,24 @@ export class UIManager {
      * @param {number} delay - Delay in milliseconds
      * @param {string} cmd - Command being executed
      * @param {HTMLElement} cursor - Cursor element
+     * @param {boolean} isInitial - Whether this is the initial input strip
      */
-    appendInputStrip(node, delay, cmd, cursor) {
+    appendInputStrip(node, delay, cmd, cursor, isInitial = false) {
         setTimeout(() => {
             cursor.className = 'cursor blink';
             this.inputBlock.appendChild(cursor);
             node.parentNode.appendChild(this.inputCommandStrip);
             this.inputCommandStrip.style.display = "block";
-            
-            if (cmd.includes('random')) {
+
+            // Pre-fill 'help' only on initial load, otherwise clear for command history
+            if (isInitial) {
+                this.inputBlock.value = 'help';
+            } else if (cmd && cmd.includes('random')) {
                 this.inputBlock.value = 'random';
             } else {
-                this.inputBlock.value = 'help';
+                this.inputBlock.value = '';
             }
-            
+
             this.highlightCodeInputField();
         }, delay);
     }
