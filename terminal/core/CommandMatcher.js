@@ -21,7 +21,7 @@ export class CommandMatcher {
         aliases.set('?', 'help');
         aliases.set('ls', 'help');
         aliases.set('dir', 'help');
-        aliases.set('list', 'help');
+// Removed the alias 'list' for 'help' to avoid conflict with projects navigation command
         
         // Bio aliases
         aliases.set('about', 'bio');
