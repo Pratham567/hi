@@ -13,7 +13,7 @@ A personal interactive terminal website showcasing Pratham's professional profil
 - **Smart Aliases** - Shorthand commands and typo tolerance
 - **Fully Responsive Design** - Optimized for mobile, tablet, and desktop with touch support
 - **Modular Architecture** - Clean, maintainable ES6 module system
-- **Full Accessibility Support** - WCAG 2.1 AA compliant with screen reader support
+- **Full Accessibility Support** - WCAG 2.1 AA compliant with comprehensive screen reader support and dynamic ARIA management
 - **Performance Optimized** - Adaptive animations and comprehensive performance monitoring
 - **Enhanced Error Handling** - User-friendly error messages with retry functionality
 - **Keyboard Navigation** - Complete keyboard accessibility with global shortcuts
@@ -45,7 +45,7 @@ A personal interactive terminal website showcasing Pratham's professional profil
 - **Aliases**: Use shortcuts like `h` (help), `li` (linkedin), `git` (github)
 - **Typo Tolerance**: Misspelled commands suggest corrections
 - **Keyboard Shortcuts**: Global shortcuts (Ctrl+?, Ctrl+L, Alt+S, Alt+1, Escape)
-- **Accessibility**: Full screen reader support with ARIA labels and semantic HTML
+- **Accessibility**: Full screen reader support with dynamic ARIA management, semantic HTML, and WCAG 2.1 AA compliance
 - **Performance**: Adaptive typing speeds and motion preference detection
 
 ## 🏗️ Architecture
@@ -79,6 +79,168 @@ terminal/
     └── ProjectsCommandHandler.js  # Interactive projects
 ```
 
+## ♿ Accessibility Features
+
+This terminal application is fully **WCAG 2.1 AA compliant** and provides comprehensive accessibility support for users with disabilities.
+
+### 🎯 **Core Accessibility Features**
+
+#### **Screen Reader Support**
+- **ARIA Live Regions**: Dynamic content announcements for command results and status updates
+- **Semantic HTML**: Proper use of `<section>`, `<main>`, `<form>`, and other semantic elements
+- **ARIA Labels**: Comprehensive labeling for all interactive elements and dynamic content
+- **Screen Reader Announcements**: Command execution status and result notifications
+
+#### **Keyboard Navigation**
+- **Full Keyboard Access**: Complete functionality available without mouse
+- **Global Shortcuts**: System-wide keyboard shortcuts for common actions
+- **Focus Management**: Intelligent focus handling and visual focus indicators
+- **Tab Navigation**: Proper tab order and focus trapping where appropriate
+
+#### **Visual Accessibility**
+- **High Contrast Support**: Respects user's high contrast preferences
+- **Motion Preferences**: Honors `prefers-reduced-motion` for animations
+- **Scalable Text**: Responsive design that works with browser zoom up to 200%
+- **Clear Visual Hierarchy**: Consistent styling and logical content structure
+
+### ⌨️ **Keyboard Shortcuts**
+
+| Shortcut | Action | Context |
+|----------|--------|---------|
+| `Ctrl + ?` | Show keyboard shortcuts help | Global |
+| `Ctrl + L` | Clear terminal | Global |
+| `Alt + S` | Skip to main terminal input | Global |
+| `Alt + 1` | Focus input field | Global |
+| `Escape` | Cancel current operation | Global |
+| `↑ / ↓` | Navigate command history | Input field |
+| `Tab` | Auto-complete commands | Input field |
+| `Enter` | Execute command | Input field |
+
+### 🔊 **Screen Reader Experience**
+
+#### **Dynamic Content Announcements**
+```javascript
+// Example: Command execution announcements
+"Command help executed. Result displayed."
+"Terminal cleared. Ready for new commands."
+"Error: Invalid command. Suggestions available."
+```
+
+#### **ARIA Hidden Management**
+The application intelligently manages `aria-hidden` attributes:
+- **Hidden Elements**: Set `aria-hidden="true"` when content is visually hidden
+- **Visible Elements**: Remove `aria-hidden` when content becomes visible
+- **Stale Content Prevention**: Prevents screen readers from announcing outdated information
+
+#### **Live Region Implementation**
+```html
+<!-- Polite announcements for command results -->
+<p role="log" aria-live="polite">Command output here</p>
+
+<!-- Assertive announcements for errors -->
+<div role="alert" aria-live="assertive">Error messages here</div>
+
+<!-- Status updates -->
+<div role="status" aria-live="polite">Loading states here</div>
+```
+
+### 🎨 **Visual Accessibility**
+
+#### **Color and Contrast**
+- **Terminal Colors**: High contrast green/yellow/red text on dark background
+- **Focus Indicators**: Clear visual focus rings for keyboard navigation
+- **Error States**: Distinct visual and semantic error indication
+- **Status Colors**: Meaningful color coding with text alternatives
+
+#### **Responsive Design**
+- **Mobile Accessibility**: Touch-friendly targets (minimum 44px)
+- **Zoom Support**: Functional at 200% browser zoom
+- **Flexible Layout**: Content reflows properly at all sizes
+- **Readable Typography**: Optimized font sizes and line spacing
+
+### 🔧 **Technical Implementation**
+
+#### **ARIA Attributes Used**
+```html
+<!-- Input field with comprehensive labeling -->
+<input
+  aria-label="Terminal command input"
+  aria-describedby="command-help"
+  role="textbox"
+  aria-expanded="false"
+  aria-haspopup="listbox"
+>
+
+<!-- Dynamic content with live regions -->
+<p role="log" aria-live="polite" aria-label="Command result">
+  <!-- Command output -->
+</p>
+
+<!-- Hidden decorative elements -->
+<span aria-hidden="true">~> </span>
+```
+
+#### **Focus Management**
+- **Focus Trapping**: Modal dialogs trap focus within their boundaries
+- **Focus Restoration**: Focus returns to appropriate elements after modal close
+- **Skip Links**: Hidden skip navigation for keyboard users
+- **Focus Indicators**: Clear visual indication of focused elements
+
+#### **Dynamic ARIA Updates**
+```javascript
+// Example: Dynamic aria-hidden management
+clearAllSections() {
+    // Hide elements and mark as hidden for screen readers
+    this.executedCommandPara.style.display = 'none';
+    this.executedCommandPara.setAttribute('aria-hidden', 'true');
+
+    this.resultPara.style.display = 'none';
+    this.resultPara.setAttribute('aria-hidden', 'true');
+}
+
+displayResult() {
+    // Show elements and make accessible to screen readers
+    this.executedCommandPara.style.display = 'block';
+    this.executedCommandPara.removeAttribute('aria-hidden');
+
+    this.resultPara.style.display = 'block';
+    this.resultPara.removeAttribute('aria-hidden');
+}
+```
+
+### 🧪 **Testing Accessibility**
+
+#### **Screen Reader Testing**
+- **macOS**: VoiceOver (Cmd + F5)
+- **Windows**: NVDA (free) or JAWS
+- **Linux**: Orca screen reader
+
+#### **Keyboard Testing**
+1. **Tab Navigation**: Ensure all interactive elements are reachable
+2. **Keyboard Shortcuts**: Test all global shortcuts work correctly
+3. **Focus Management**: Verify focus moves logically through interface
+4. **No Mouse Required**: Complete all tasks using only keyboard
+
+#### **Browser Accessibility Tools**
+- **Chrome DevTools**: Lighthouse accessibility audit
+- **Firefox**: Accessibility Inspector
+- **axe DevTools**: Comprehensive accessibility testing extension
+
+#### **Manual Testing Checklist**
+- [ ] All functionality works with keyboard only
+- [ ] Screen reader announces all important information
+- [ ] Focus indicators are clearly visible
+- [ ] Color is not the only way to convey information
+- [ ] Text can be zoomed to 200% without horizontal scrolling
+- [ ] Motion respects user preferences
+
+### 📚 **Accessibility Standards Compliance**
+
+- **WCAG 2.1 AA**: Full compliance with Web Content Accessibility Guidelines
+- **Section 508**: Meets US federal accessibility requirements
+- **EN 301 549**: Compliant with European accessibility standard
+- **ADA**: Supports Americans with Disabilities Act requirements
+
 ## 🚀 Getting Started
 
 1. Clone the repository
@@ -102,10 +264,12 @@ This major release introduces comprehensive accessibility features and performan
 #### ♿ **Accessibility Features**
 
 - **Full WCAG 2.1 AA Compliance**: Complete accessibility implementation with ARIA labels, semantic HTML, and screen reader support
+- **Dynamic ARIA Management**: Intelligent `aria-hidden` attribute management prevents screen readers from announcing stale content when terminal is cleared
 - **Keyboard Navigation**: Global keyboard shortcuts (Ctrl+?, Ctrl+L, Alt+S, Alt+1, Escape) and enhanced focus management
 - **Screen Reader Support**: Live regions for dynamic content announcements and comprehensive ARIA implementation
 - **Skip Navigation**: Accessible skip links for keyboard users with alternative activation methods
 - **Motion Preferences**: Respects user's `prefers-reduced-motion` settings for animations
+- **Hidden Content Management**: Proper handling of hidden terminal sections to prevent screen reader confusion
 
 #### 🚀 **Performance Optimizations**
 
@@ -132,9 +296,11 @@ This major release introduces comprehensive accessibility features and performan
 #### 📊 **Technical Improvements**
 
 - **Semantic HTML**: Updated HTML structure with proper roles and ARIA attributes
+- **Dynamic ARIA Attributes**: Smart `aria-hidden` management in UIManager.js prevents screen reader confusion during terminal clear operations
 - **Enhanced CSS**: Accessibility-focused styling with high contrast support
 - **Focus Management**: Intelligent focus trapping and keyboard navigation
 - **Event Handling**: Improved keyboard and touch event processing
+- **Screen Reader Optimization**: Proper handling of hidden content states to prevent stale content announcements
 
 ---
 

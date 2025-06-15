@@ -143,17 +143,12 @@ export class Terminal {
                     if (command && !this.isExecutingCommand) {
                         if (this.errorHandler && this.errorHandler.validateCommand(command)) {
                             this.commandHistory.addCommand(command);
-                            // Use async/await properly
-                            if (this.executeCommandWithHandling) {
-                                this.executeCommandWithHandling(command).catch(error => {
-                                    console.error('Command execution error:', error);
-                                    // Fallback to simple method
-                                    this.executeCommandSimple(command);
-                                });
-                            } else {
+                            // Use enhanced command execution with built-in error handling
+                            this.executeCommandWithHandling(command).catch(error => {
+                                console.error('Command execution error:', error);
                                 // Fallback to simple method
                                 this.executeCommandSimple(command);
-                            }
+                            });
                         } else if (command) {
                             // Fallback validation
                             this.commandHistory.addCommand(command);
@@ -218,14 +213,10 @@ export class Terminal {
                 if (command && !this.isExecutingCommand) {
                     if (this.errorHandler && this.errorHandler.validateCommand(command)) {
                         this.commandHistory.addCommand(command);
-                        if (this.executeCommandWithHandling) {
-                            this.executeCommandWithHandling(command).catch(error => {
-                                console.error('Mobile command execution error:', error);
-                                this.executeCommandSimple(command);
-                            });
-                        } else {
+                        this.executeCommandWithHandling(command).catch(error => {
+                            console.error('Mobile command execution error:', error);
                             this.executeCommandSimple(command);
-                        }
+                        });
                     } else if (command) {
                         this.commandHistory.addCommand(command);
                         this.executeCommandSimple(command);
