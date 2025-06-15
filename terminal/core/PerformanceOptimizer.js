@@ -6,6 +6,7 @@
 export class PerformanceOptimizer {
     constructor() {
         this.animationFrameId = null;
+        this.memoryMonitoringIntervalId = null;
         this.performanceMetrics = {
             commandExecutionTimes: [],
             typingAnimationTimes: [],
@@ -36,7 +37,7 @@ export class PerformanceOptimizer {
 
         // Monitor memory usage periodically
         if ('memory' in performance) {
-            setInterval(() => {
+            this.memoryMonitoringIntervalId = setInterval(() => {
                 this.recordMemoryUsage();
             }, 30000); // Every 30 seconds
         }
@@ -298,7 +299,13 @@ export class PerformanceOptimizer {
         if (this.animationFrameId) {
             cancelAnimationFrame(this.animationFrameId);
         }
-        
+
+        // Clear memory monitoring interval to prevent memory leaks
+        if (this.memoryMonitoringIntervalId) {
+            clearInterval(this.memoryMonitoringIntervalId);
+            this.memoryMonitoringIntervalId = null;
+        }
+
         // Clear old metrics
         this.performanceMetrics.commandExecutionTimes = [];
         this.performanceMetrics.typingAnimationTimes = [];

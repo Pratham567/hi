@@ -18,8 +18,17 @@ export class ErrorHandler {
 
     setupEventListeners() {
         if (this.retryButton) {
+            // Handle click events
             this.retryButton.addEventListener('click', () => {
                 this.handleRetry();
+            });
+
+            // Handle keyboard events for accessibility
+            this.retryButton.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.handleRetry();
+                }
             });
         }
 

@@ -239,9 +239,17 @@ export class AccessibilityManager {
             const closeButton = dialog.querySelector('#closeShortcuts');
             if (closeButton) {
                 closeButton.focus();
-                
-                // Setup close functionality
+
+                // Setup close functionality for click
                 closeButton.onclick = () => this.hideKeyboardShortcuts();
+
+                // Setup close functionality for keyboard
+                closeButton.onkeydown = (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        this.hideKeyboardShortcuts();
+                    }
+                };
             }
             
             // Close on Escape
@@ -341,11 +349,60 @@ export class AccessibilityManager {
             skipLink.focus();
             this.announceToScreenReader('Skip link activated. Press Enter to skip to main terminal.');
 
+            // Add event listeners for interaction
+            const handleSkipLinkActivation = (event) => {
+                if (event.type === 'click' ||
+                    (event.type === 'keydown' && (event.key === 'Enter' || event.key === ' '))) {
+                    event.preventDefault();
+                    this.skipToMainTerminal();
+                    this.deactivateSkipLink();
+                }
+            };
+
+            skipLink.addEventListener('click', handleSkipLinkActivation);
+            skipLink.addEventListener('keydown', handleSkipLinkActivation);
+
+            // Store cleanup function
+            skipLink._skipLinkCleanup = () => {
+                skipLink.removeEventListener('click', handleSkipLinkActivation);
+                skipLink.removeEventListener('keydown', handleSkipLinkActivation);
+            };
+
             // Hide again after use
             setTimeout(() => {
-                skipLink.classList.remove('activated');
-                skipLink.tabIndex = -1;
+                this.deactivateSkipLink();
             }, 5000);
+        }
+    }
+
+    /**
+     * Deactivate skip link and clean up
+     */
+    deactivateSkipLink() {
+        const skipLink = document.getElementById('skip-link');
+        if (skipLink) {
+            skipLink.classList.remove('activated');
+            skipLink.tabIndex = -1;
+
+            // Clean up event listeners
+            if (skipLink._skipLinkCleanup) {
+                skipLink._skipLinkCleanup();
+                delete skipLink._skipLinkCleanup;
+            }
+        }
+    }
+
+    /**
+     * Skip to main terminal and focus input
+     */
+    skipToMainTerminal() {
+        const mainTerminal = document.getElementById('main-terminal');
+        const inputField = document.getElementById(UI_ELEMENTS.CODE_INPUT_FIELD);
+
+        if (mainTerminal && inputField) {
+            // Focus the input field instead of the main terminal container
+            inputField.focus();
+            this.announceToScreenReader('Skipped to main terminal. Input field is now focused.');
         }
     }
 
