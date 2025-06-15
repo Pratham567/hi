@@ -146,13 +146,13 @@ export class Terminal {
                             // Use enhanced command execution with built-in error handling
                             this.executeCommandWithHandling(command).catch(error => {
                                 console.error('Command execution error:', error);
-                                // Fallback to simple method
-                                this.executeCommandSimple(command);
+                                // Fallback to basic method
+                                this.executeCommandBasic(command);
                             });
                         } else if (command) {
                             // Fallback validation
                             this.commandHistory.addCommand(command);
-                            this.executeCommandSimple(command);
+                            this.executeCommandBasic(command);
                         }
                     }
                     break;
@@ -215,11 +215,11 @@ export class Terminal {
                         this.commandHistory.addCommand(command);
                         this.executeCommandWithHandling(command).catch(error => {
                             console.error('Mobile command execution error:', error);
-                            this.executeCommandSimple(command);
+                            this.executeCommandBasic(command);
                         });
                     } else if (command) {
                         this.commandHistory.addCommand(command);
-                        this.executeCommandSimple(command);
+                        this.executeCommandBasic(command);
                     }
                 }
             }
@@ -371,10 +371,10 @@ export class Terminal {
     }
 
     /**
-     * Simple command execution (fallback method)
+     * Basic command execution (fallback method without enhanced features)
      * @param {string} cmd - Command to execute
      */
-    executeCommandSimple(cmd = 'help') {
+    executeCommandBasic(cmd = 'help') {
         const normalizedCmd = cmd.toLowerCase().trim();
 
         // Switch to new section
@@ -398,7 +398,7 @@ export class Terminal {
         this.uiManager.displayResult(
             contextualResultText,
             command,
-            (node, cmd) => this.onResultTypingCompleteSimple(node, cmd, handler)
+            (node, cmd) => this.onResultTypingCompleteBasic(node, cmd, handler)
         );
     }
 
@@ -477,13 +477,13 @@ export class Terminal {
         }
     }
 
-    onResultTypingCompleteSimple(node, cmd, handler) {
+    onResultTypingCompleteBasic(node, cmd, handler) {
         // Start typing animation with default speed
         this.typeWriter.printCharByChar(
             node,
             TERMINAL_CONFIG.FAST_TYPING_SPEED,
             cmd,
-            (node, cmd) => this.onCommandCompleteSimple(node, cmd, handler)
+            (node, cmd) => this.onCommandCompleteBasic(node, cmd, handler)
         );
     }
 
@@ -503,7 +503,7 @@ export class Terminal {
         );
     }
 
-    onCommandCompleteSimple(node, cmd, handler) {
+    onCommandCompleteBasic(node, cmd, handler) {
         // Perform any special actions for the command
         handler.performAction(cmd);
 
